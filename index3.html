@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="en" data-design="3">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>IndChat — Editorial Manual for Multi-Model MCP</title>
+  <meta name="description" content="IndChat connects Claude, ChatGPT and Gemini to one shared project over MCP.">
+  <link rel="icon" href="assets/favicon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;600;700;800&family=IBM+Plex+Mono:wght@400;500;600&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="designs/d3.css">
+</head>
+<body>
+  <header class="masthead">
+    <div class="wrap masthead-row">
+      <a class="brand-mark" href="#top">
+        <img src="assets/logo.png" alt="IndChat">
+        <span>indchat</span>
+      </a>
+      <nav class="mast-nav">
+        <a href="#problem">01 Tax</a>
+        <a href="#authorship">02 Diff Deck</a>
+        <a href="#protocol">03 Protocol</a>
+        <a href="#plans">04 Plans</a>
+      </nav>
+      <a class="mast-cta" href="#access">Early access →</a>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="ed-hero">
+      <div class="ed-hero-left">
+        <div>
+          <span class="issue-tag">SPEC SHEET NO. 03 // MODEL CONTEXT PROTOCOL</span>
+          <h1 class="ed-h1">Stop re-explaining your project to <em>every AI.</em></h1>
+          <p class="ed-sub">IndChat is one shared record that Claude 3.7 Sonnet, ChatGPT o3-mini and Gemini 2.0 Flash all read from and write to over MCP. Notes, schemas, and diffs stay put when you switch models.</p>
+        </div>
+
+        <div>
+          <form class="ed-form" data-waitlist-form novalidate>
+            <input class="hp-field" tabindex="-1" autocomplete="off" aria-hidden="true">
+            <input type="email" placeholder="you@company.com" aria-label="Email address" required>
+            <button type="submit">Reserve seat</button>
+          </form>
+          <p class="ed-note" data-waitlist-note>We reply from a systems engineer, not a drip sequence.</p>
+        </div>
+      </div>
+
+      <div class="ed-hero-right">
+        <canvas id="topo-canvas"></canvas>
+        <div class="plate-bar">
+          <div class="plate-tabs">
+            <button class="plate-tab is-active" type="button">01 BRIEF.md</button>
+            <button class="plate-tab" type="button">02 SCHEMA.sql</button>
+            <button class="plate-tab" type="button">03 DIFF #1041</button>
+          </div>
+          <span class="mono" id="plate-caption" style="font-size:11px;color:var(--muted);">BRIEF.md — every model reads identical constraints.</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- 01 Problem -->
+    <section class="ed-band" id="problem">
+      <div class="wrap">
+        <div class="ed-split-header">
+          <span class="ed-idx">01 / THE CLIPBOARD TAX</span>
+          <h2 class="ed-h2">Every new chat starts from zero.</h2>
+        </div>
+        <div class="ed-cols-3">
+          <article>
+            <span class="mono" style="font-size:11px;color:var(--accent);">FIG. 1.1</span>
+            <h3>Context breaks</h3>
+            <p>Files change underneath a model that was never told, so it answers from memory instead of your working tree.</p>
+          </article>
+          <article>
+            <span class="mono" style="font-size:11px;color:var(--accent);">FIG. 1.2</span>
+            <h3>Outputs drift</h3>
+            <p>One model writes the schema, another writes the queries, and you become the manual sync layer between tabs.</p>
+          </article>
+          <article>
+            <span class="mono" style="font-size:11px;color:var(--accent);">FIG. 1.3</span>
+            <h3>Nothing is recorded</h3>
+            <p>By Friday nobody can say which model proposed which patch or restore the branch before a regression.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 02 Tactile 3D Perspective Diff Deck -->
+    <section class="ed-band" id="authorship">
+      <div class="wrap">
+        <div class="ed-split-header">
+          <span class="ed-idx">02 / AUTHORSHIP &amp; ROLLBACK</span>
+          <h2 class="ed-h2">You stay in charge of what the AIs write.</h2>
+        </div>
+
+        <div class="deck-stage">
+          <div>
+            <p style="font-size:18px;margin:0 0 18px;">Every run writes a snapshot first. Read proposals from Claude, ChatGPT and Gemini side by side, approve the lines you want, or restore snapshot #1040 in one click.</p>
+            <div style="display:flex;flex-wrap:wrap;gap:10px;margin-bottom:16px;">
+              <button class="plate-tab is-active" type="button" id="deck-next">Cycle 3D Proposal →</button>
+              <button class="plate-tab" type="button" id="deck-approve">Approve Hunk</button>
+              <button class="plate-tab" type="button" id="deck-revert">Rollback #1040</button>
+            </div>
+            <p class="mono" id="deck-status" style="font-size:12px;color:var(--accent);">Inspecting proposal 1 of 3.</p>
+          </div>
+
+          <div class="deck-3d-wrap">
+            <div class="deck-card" data-pos="0">
+              <div style="display:flex;justify-content:space-between;" class="mono"><span style="color:var(--accent);">CLAUDE 3.7 SONNET</span><span>git#8c14a2</span></div>
+              <pre class="deck-pre">+ model WaitlistSeat {
++   id        String  @id @default(uuid())
++   email     String  @unique
++ }</pre>
+              <div class="mono" style="font-size:11px;color:var(--muted);">SYNC: 14ms · SNAPSHOT BEFORE RUN: #1040</div>
+            </div>
+            <div class="deck-card" data-pos="1">
+              <div style="display:flex;justify-content:space-between;" class="mono"><span>GPT o3-MINI</span><span>git#4e71b9</span></div>
+              <pre class="deck-pre">- if (hits.get(ip) &gt; 5) return 429;
++ const ok = await redis.incrWindow(ip, 60);
++ if (!ok) return json({ error: "rate_limited" }, 429);</pre>
+              <div class="mono" style="font-size:11px;color:var(--muted);">SOCKET: redis://localhost:6379 (1.2ms)</div>
+            </div>
+            <div class="deck-card" data-pos="2">
+              <div style="display:flex;justify-content:space-between;" class="mono"><span>GEMINI 2.0 FLASH</span><span>git#9fa2c4</span></div>
+              <pre class="deck-pre">+ const sealed = aesGcm256.seal(token, key);
++ await mailer.sendConfirm(email, sealed);
+- process.env.RAW_TOKEN_CACHE = token;</pre>
+              <div class="mono" style="font-size:11px;color:var(--muted);">ENCLAVE: AES-GCM-256 · ZERO TELEMETRY</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 03 Connectors Spec Sheet -->
+    <section class="ed-band" id="protocol">
+      <div class="wrap">
+        <div class="ed-split-header">
+          <span class="ed-idx">03 / THIRTEEN CONNECTORS</span>
+          <h2 class="ed-h2">Set it up once: <span class="mono" style="font-size:0.55em;color:var(--accent);">indchat mcp start --port 8080</span></h2>
+        </div>
+
+        <table class="spec-table">
+          <thead>
+            <tr><th>Connector</th><th>Category</th><th>Protocol</th><th>Measured Latency</th><th>Binding</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>Anthropic Claude 3.7 Sonnet</td><td class="mono">Model</td><td class="mono">MCP</td><td class="mono">45ms</td><td class="mono">streamable-http</td></tr>
+            <tr><td>OpenAI ChatGPT o3-mini</td><td class="mono">Model</td><td class="mono">MCP</td><td class="mono">52ms</td><td class="mono">streamable-http</td></tr>
+            <tr><td>PostgreSQL</td><td class="mono">Data</td><td class="mono">Socket</td><td class="mono">3ms</td><td class="mono">localhost:5432</td></tr>
+            <tr><td>Redis</td><td class="mono">Data</td><td class="mono">Socket</td><td class="mono">1.2ms</td><td class="mono">localhost:6379</td></tr>
+            <tr><td>Prisma ORM</td><td class="mono">Data</td><td class="mono">MCP</td><td class="mono">5ms</td><td class="mono">local schema</td></tr>
+            <tr><td>GitHub · Figma · Slack · Linear · Notion · Drive · Calendar · Perplexity</td><td class="mono">Tools (8)</td><td class="mono">REST / Socket</td><td class="mono">22–78ms</td><td class="mono">opt-in MCP</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- Founder Manifesto -->
+    <section class="ed-band">
+      <div class="wrap manifesto">
+        <div>
+          <span class="ed-idx">FOUNDER'S NOTE</span>
+          <p class="manifesto-quote">“IndChat turns multiple disconnected language models into one deterministic development engine.”</p>
+        </div>
+        <div>
+          <p style="margin:0 0 12px;color:var(--muted);">We built IndChat because we were tired of being the human clipboard between Claude, ChatGPT and Gemini. The models were never the problem. The gaps between them were.</p>
+          <div class="mono" style="font-size:12px;"><strong>Vishal</strong> · Founder of IndChat</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 04 Plans & Waitlist -->
+    <section class="ed-band" id="plans">
+      <div class="wrap">
+        <div class="ed-split-header">
+          <span class="ed-idx">04 / PLANS &amp; ACCESS</span>
+          <h2 class="ed-h2">Every plan runs the same orchestrator.</h2>
+        </div>
+        <div class="ed-cols-3">
+          <article>
+            <span class="mono" style="font-size:11px;">TIER 01</span>
+            <h3>Developer</h3>
+            <p>Direct MCP host setup, concurrent Claude/GPT/Gemini streams, append-only timeline, 1-click rollbacks, zero telemetry.</p>
+          </article>
+          <article style="background:var(--paper-2);">
+            <span class="mono" style="font-size:11px;color:var(--accent);">TIER 02 · TEAM</span>
+            <h3>Team</h3>
+            <p>Unlimited local and remote MCP servers, shared repository context, side-by-side diffs, Slack, GitHub and Linear connectors.</p>
+          </article>
+          <article>
+            <span class="mono" style="font-size:11px;">TIER 03</span>
+            <h3>Enterprise</h3>
+            <p>Self-hosted or private VPC deployment, AES-GCM-256 transient workers, loopback database RPC, systems engineer onboarding.</p>
+          </article>
+        </div>
+
+        <div id="access" style="padding:48px 0;border-top:1px solid var(--rule);display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:24px;">
+          <div>
+            <span class="ed-idx">EARLY ACCESS</span>
+            <h3 style="margin:6px 0 0;font-size:28px;letter-spacing:-0.02em;">Get in before the doors open.</h3>
+          </div>
+          <div>
+            <form class="ed-form" style="margin-top:0;" data-waitlist-form novalidate>
+              <input class="hp-field" tabindex="-1" autocomplete="off" aria-hidden="true">
+              <input type="email" placeholder="you@company.com" aria-label="Email address" required>
+              <button type="submit">Request early access</button>
+            </form>
+            <p class="ed-note" data-waitlist-note>One email when your invite is ready.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="wrap ed-footer">
+    <span>© 2026 INDCHAT INC.</span>
+    <span style="display:flex;gap:20px;">
+      <a href="privacy.html">PRIVACY</a>
+      <a href="terms.html">TERMS</a>
+      <a href="contact.html">CONTACT</a>
+    </span>
+  </footer>
+
+  <script type="module" src="designs/d3.js"></script>
+  <script src="shared/indchat-core.js" defer></script>
+</body>
+</html>

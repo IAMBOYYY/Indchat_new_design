@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="en" data-design="5">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>IndChat — Kinetic Terminal &amp; MCP Particle Vortex</title>
+  <meta name="description" content="IndChat connects Claude, ChatGPT and Gemini to one shared MCP timeline with 14ms sync and 1-click rollback.">
+  <link rel="icon" href="assets/favicon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="designs/d5.css">
+</head>
+<body>
+  <header class="term-nav">
+    <div class="wrap term-nav-inner">
+      <a class="term-brand" href="#top">
+        <img src="assets/logo-light.png" alt="IndChat">
+        <span>indchat://mcp</span>
+      </a>
+      <nav class="term-links">
+        <a href="#playground">[01] DIFF_PLAYGROUND</a>
+        <a href="#protocol">[02] PROTOCOL</a>
+        <a href="#connectors">[03] CONNECTORS</a>
+        <a href="#plans">[04] PLANS</a>
+      </nav>
+      <a class="term-cta" href="#access">EARLY_ACCESS</a>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- Fullscreen 3D Particle Force-Field Hero -->
+    <section class="vortex-hero">
+      <canvas id="vortex-canvas" aria-hidden="true"></canvas>
+      <div class="vortex-vignette" aria-hidden="true"></div>
+      <div class="wrap vortex-content">
+        <span class="cli-badge">$ indchat mcp start --port 8080 // 14ms sync</span>
+        <h1 class="vortex-h1">One timeline. <span>Every AI you run.</span></h1>
+        <p class="vortex-lead">Claude 3.7 Sonnet, GPT o3-mini and Gemini 2.0 Flash reading and writing to one shared project over MCP. Every prompt, tool call, and patch stamped with a git hash.</p>
+
+        <form class="cli-form" data-waitlist-form novalidate>
+          <input class="hp-field" tabindex="-1" autocomplete="off" aria-hidden="true">
+          <span class="cli-prompt">&gt;_</span>
+          <input type="email" placeholder="you@company.com" aria-label="Email address" required>
+          <button type="submit">Reserve seat</button>
+        </form>
+        <p class="cli-note" data-waitlist-note>Systems engineer replies directly. Zero proprietary telemetry.</p>
+      </div>
+    </section>
+
+    <!-- [01] Interactive Diff Playground (triggers 3D Particle Shockwave) -->
+    <section class="k-sec" id="playground">
+      <div class="wrap">
+        <span class="k-eyebrow">[01] // INTERACTIVE MULTI-MODEL TIMELINE</span>
+        <h2 class="k-h2">Switch models. Watch the stream sync.</h2>
+
+        <div class="play-box">
+          <div class="play-tabs">
+            <button class="play-tab is-active" type="button" data-play="claude">CLAUDE 3.7 SONNET</button>
+            <button class="play-tab" type="button" data-play="gpt">GPT o3-MINI</button>
+            <button class="play-tab" type="button" data-play="gemini">GEMINI 2.0 FLASH</button>
+            <button class="play-tab" type="button" data-play="rollback">ROLLBACK #1040</button>
+          </div>
+          <div class="play-body">
+            <pre class="play-pre" id="play-code">@@ schema.prisma · snapshot #1041 @@
++ model WaitlistSeat {
++   id        String   @id @default(uuid())
++   email     String   @unique
++   confirmed Boolean  @default(false)
++ }</pre>
+            <div style="display:flex;flex-direction:column;justify-content:space-between;gap:16px;">
+              <div>
+                <div class="mono" style="font-size:11px;color:var(--cyan);" id="play-meta">MODEL: claude-3.7-sonnet | LATENCY: 45ms | CHECKSUM: 9fa2c4</div>
+                <p style="margin:12px 0 0;color:var(--body);font-size:15px;" id="play-note">Claude proposed the schema directly from PostgreSQL localhost:5432 introspection (3ms).</p>
+              </div>
+              <div class="mono" style="font-size:12px;color:var(--acid);border-top:1px solid var(--line);padding-top:12px;">
+                AES-GCM-256 · Loopback RPC · Append-only event stream
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- [02] Protocol & Problem -->
+    <section class="k-sec" id="protocol">
+      <div class="wrap">
+        <span class="k-eyebrow">[02] // DISPATCH · RECORD · REVIEW</span>
+        <h2 class="k-h2">Zero clipboard tax.</h2>
+        <div class="k-grid-3">
+          <div>
+            <div class="mono" style="color:var(--coral);font-size:12px;">01 / DISPATCH</div>
+            <h3 style="margin:10px 0 8px;">3 concurrent streams</h3>
+            <p style="margin:0;color:var(--body);font-size:14px;">Send one task to Claude, ChatGPT and Gemini simultaneously. IndChat balances rate limits and token queues.</p>
+          </div>
+          <div>
+            <div class="mono" style="color:var(--acid);font-size:12px;">02 / RECORD</div>
+            <h3 style="margin:10px 0 8px;">14ms MCP checksum</h3>
+            <p style="margin:0;color:var(--body);font-size:14px;">A local daemon watches your working tree and pushes state checksums (9fa2c4) plus Postgres schema in 3ms.</p>
+          </div>
+          <div>
+            <div class="mono" style="color:var(--cyan);font-size:12px;">03 / REVIEW</div>
+            <h3 style="margin:10px 0 8px;">Pre-run snapshots</h3>
+            <p style="margin:0;color:var(--body);font-size:14px;">Every run writes a checkpoint first. Read side-by-side diffs and restore any earlier state in one click.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- [03] Connectors & Security -->
+    <section class="k-sec" id="connectors">
+      <div class="wrap">
+        <span class="k-eyebrow">[03] // THIRTEEN CONNECTORS + SECURITY</span>
+        <h2 class="k-h2">Open protocol. Local machine first.</h2>
+        <div class="k-grid-3">
+          <div>
+            <div class="mono" style="color:var(--acid);font-size:12px;">MODELS</div>
+            <p style="margin:10px 0 0;color:var(--body);font-size:14px;">Claude 3.7 Sonnet (45ms), GPT o3-mini (52ms), Gemini 2.0 Flash (14ms sync), Cursor, or any MCP client.</p>
+          </div>
+          <div>
+            <div class="mono" style="color:var(--cyan);font-size:12px;">DATA SOCKETS</div>
+            <p style="margin:10px 0 0;color:var(--body);font-size:14px;">PostgreSQL (:5432, 3ms), Redis (:6379, 1.2ms), Prisma ORM (5ms). Connection strings never leave loopback.</p>
+          </div>
+          <div>
+            <div class="mono" style="color:var(--coral);font-size:12px;">WORK TOOLS (8)</div>
+            <p style="margin:10px 0 0;color:var(--body);font-size:14px;">GitHub, Figma, Slack, Linear, Google Drive, Notion, Google Calendar, Perplexity Search.</p>
+          </div>
+        </div>
+
+        <div style="margin-top:24px;padding:24px;border:1px solid var(--line);background:var(--panel);">
+          <div class="mono" style="font-size:12px;color:var(--acid);">FOUNDER'S NOTE // VISHAL</div>
+          <p style="margin:10px 0 6px;font-size:20px;font-weight:600;">“IndChat turns multiple disconnected language models into one deterministic development engine.”</p>
+          <p style="margin:0;color:var(--body);font-size:14px;">We built IndChat because we were tired of being the human clipboard between Claude, ChatGPT and Gemini.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- [04] Plans & Waitlist -->
+    <section class="k-sec" id="plans">
+      <div class="wrap">
+        <span class="k-eyebrow">[04] // PLANS &amp; ACCESS</span>
+        <h2 class="k-h2">Every plan runs the same orchestrator.</h2>
+        <div class="k-grid-3">
+          <div>
+            <div class="mono" style="font-size:12px;color:var(--body);">DEVELOPER</div>
+            <h3 style="margin:8px 0;">Single Engineer</h3>
+            <p style="margin:0;color:var(--body);font-size:14px;">Direct MCP host, concurrent streams, append-only timeline, 1-click rollbacks, zero telemetry.</p>
+          </div>
+          <div style="border-color:var(--acid);">
+            <div class="mono" style="font-size:12px;color:var(--acid);">TEAM // FEATURED</div>
+            <h3 style="margin:8px 0;">Shared Workspace</h3>
+            <p style="margin:0;color:var(--body);font-size:14px;">Unlimited MCP tool servers, shared repo context, side-by-side diffs, Slack/GitHub/Linear connectors.</p>
+          </div>
+          <div>
+            <div class="mono" style="font-size:12px;color:var(--body);">ENTERPRISE</div>
+            <h3 style="margin:8px 0;">Private VPC</h3>
+            <p style="margin:0;color:var(--body);font-size:14px;">Self-hosted or VPC, AES-GCM-256 transient workers, loopback RPC, systems engineer onboarding.</p>
+          </div>
+        </div>
+
+        <div id="access" style="margin-top:32px;padding:28px;border:1px solid var(--acid);background:rgba(196,255,62,0.04);display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:20px;">
+          <div>
+            <div class="mono" style="font-size:12px;color:var(--acid);">QUEUE // EARLY ACCESS</div>
+            <h3 style="margin:6px 0 0;font-size:24px;">Get in before the doors open.</h3>
+          </div>
+          <div>
+            <form class="cli-form" style="margin-top:0;" data-waitlist-form novalidate>
+              <input class="hp-field" tabindex="-1" autocomplete="off" aria-hidden="true">
+              <span class="cli-prompt">&gt;_</span>
+              <input type="email" placeholder="you@company.com" aria-label="Email address" required>
+              <button type="submit">Reserve seat</button>
+            </form>
+            <p class="cli-note" data-waitlist-note>One email when your invite is ready.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="wrap k-footer">
+    <span>© 2026 INDCHAT INC. // ONE TIMELINE FOR EVERY AI MODEL</span>
+    <span style="display:flex;gap:18px;">
+      <a href="privacy.html">PRIVACY</a>
+      <a href="terms.html">TERMS</a>
+      <a href="contact.html">CONTACT</a>
+    </span>
+  </footer>
+
+  <script type="module" src="designs/d5.js"></script>
+  <script src="shared/indchat-core.js" defer></script>
+</body>
+</html>

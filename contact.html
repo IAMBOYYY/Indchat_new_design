@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Contact — IndChat</title>
+  <link rel="icon" href="assets/favicon.png">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="shared/subpage.css">
+</head>
+<body>
+  <header><div class="wrap"><a class="brand" href="index.html"><img src="assets/logo.png" alt="IndChat"><span>indchat</span></a><a class="btn" href="index.html">Back to home</a></div></header>
+  <main class="wrap">
+    <h1>Talk to a systems engineer.</h1>
+    <p class="meta">indchat.team@gmail.com · privacy@indchat.com</p>
+    <div class="card">
+      <form id="contact-form">
+        <div class="fld"><label for="c-name">Your name</label><input id="c-name" required></div>
+        <div class="fld"><label for="c-email">Work email</label><input id="c-email" type="email" required></div>
+        <div class="fld"><label for="c-topic">Topic</label><input id="c-topic" placeholder="Early access, VPC walkthrough, connector question..." required></div>
+        <div class="fld"><label for="c-msg">Message</label><textarea id="c-msg" required></textarea></div>
+        <button class="btn" type="submit">Send via email app</button>
+      </form>
+    </div>
+  </main>
+  <footer><div class="wrap"><span>© 2026 IndChat Inc.</span><span><a href="privacy.html">Privacy</a> · <a href="terms.html">Terms</a> · <a href="contact.html">Contact</a></span></div></footer>
+  <script>
+    document.getElementById('contact-form').addEventListener('submit', function (e) {
+      e.preventDefault();
+      var name = document.getElementById('c-name').value.trim();
+      var email = document.getElementById('c-email').value.trim();
+      var topic = document.getElementById('c-topic').value.trim();
+      var msg = document.getElementById('c-msg').value.trim();
+      var body = 'Name: ' + name + '\nEmail: ' + email + '\n\n' + msg;
+      location.href = 'mailto:indchat.team@gmail.com?subject=' + encodeURIComponent(topic || 'IndChat inquiry') + '&body=' + encodeURIComponent(body);
+    });
+  </script>
+</body>
+</html>

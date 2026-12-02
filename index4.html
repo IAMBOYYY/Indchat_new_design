@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="en" data-design="4">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>IndChat — Spatial 3D Architecture &amp; MCP Configurator</title>
+  <meta name="description" content="Explore IndChat's 4-layer MCP architecture in 3D: Claude, ChatGPT and Gemini sharing one append-only timeline.">
+  <link rel="icon" href="assets/favicon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="designs/d4.css">
+</head>
+<body>
+  <div class="glass-nav-wrap">
+    <header class="glass-nav">
+      <a class="brand-sp" href="#top">
+        <img src="assets/logo.png" alt="IndChat">
+        <span>IndChat</span>
+      </a>
+      <nav class="sp-links">
+        <a href="#stack">3D Architecture</a>
+        <a href="#features">Capabilities</a>
+        <a href="#builder">MCP Builder</a>
+        <a href="#plans">Plans</a>
+      </nav>
+      <a class="btn-indigo" href="#access">Early access</a>
+    </header>
+  </div>
+
+  <main id="top">
+    <section class="sp-hero">
+      <div class="wrap">
+        <div class="sp-hero-head">
+          <span class="pill-tag">SPATIAL MCP HOST · 14ms CONTEXT SYNC</span>
+          <h1 class="sp-h1">One shared timeline for every AI model.</h1>
+          <p class="sp-lead">IndChat runs Claude 3.7 Sonnet, ChatGPT o3-mini and Gemini 2.0 Flash together—every prompt, tool call, and file patch recorded on one versioned stream.</p>
+
+          <form class="sp-form" data-waitlist-form novalidate>
+            <input class="hp-field" tabindex="-1" autocomplete="off" aria-hidden="true">
+            <input type="email" placeholder="you@company.com" aria-label="Work email" required>
+            <button class="btn-indigo" type="submit">Request early access</button>
+          </form>
+          <p class="sp-note" data-waitlist-note>Systems engineer onboarding · Zero proprietary telemetry.</p>
+        </div>
+
+        <!-- Interactive 3D Exploded 4-Layer Architecture -->
+        <div class="stack-shell" id="stack">
+          <div class="stack-canvas-wrap">
+            <canvas id="stack-canvas"></canvas>
+            <div class="stack-controls">
+              <div style="display:flex;gap:8px;">
+                <button class="glass-chip-btn is-active" type="button" id="btn-explode">Exploded View</button>
+                <button class="glass-chip-btn" type="button" id="btn-assemble">Assembled</button>
+              </div>
+              <span class="glass-chip-btn">Drag to orbit · Click any 3D layer</span>
+            </div>
+          </div>
+
+          <aside class="stack-sidebar">
+            <div>
+              <div class="mono" style="font-size:11px;color:var(--cyan);margin-bottom:10px;">INSPECT SUBSYSTEM LAYER</div>
+              <div class="layer-list">
+                <button class="layer-btn" type="button">
+                  <div class="layer-btn-k">LAYER 04</div>
+                  <div class="layer-btn-t">AI Clients (Claude · GPT · Gemini)</div>
+                </button>
+                <button class="layer-btn is-active" type="button">
+                  <div class="layer-btn-k">LAYER 03</div>
+                  <div class="layer-btn-t">MCP Router &amp; Rate Balancer</div>
+                </button>
+                <button class="layer-btn" type="button">
+                  <div class="layer-btn-k">LAYER 02</div>
+                  <div class="layer-btn-t">Append-Only Git Event Store</div>
+                </button>
+                <button class="layer-btn" type="button">
+                  <div class="layer-btn-k">LAYER 01</div>
+                  <div class="layer-btn-t">13 Local Sockets &amp; Connectors</div>
+                </button>
+              </div>
+            </div>
+
+            <div class="layer-detail" aria-live="polite">
+              <div class="mono" style="font-size:11px;color:#818cf8;" id="layer-title">03 · MCP Router &amp; Balancer</div>
+              <p style="margin:8px 0 12px;font-size:13px;color:#cbd5e1;" id="layer-spec"></p>
+              <code class="mono" style="font-size:11.5px;color:#67e8f9;" id="layer-code"></code>
+            </div>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <!-- Problem + Capabilities -->
+    <section class="sp-sec" id="features">
+      <div class="wrap">
+        <div class="grid-3">
+          <article class="glass-card">
+            <span class="mono" style="font-size:11px;color:var(--indigo);">CLIPBOARD TAX 01</span>
+            <h3 style="margin:8px 0;">Context breaks</h3>
+            <p style="margin:0;color:var(--body);font-size:14px;">Files change underneath a model that was never told, forcing you to re-paste schema and brief constraints.</p>
+          </article>
+          <article class="glass-card">
+            <span class="mono" style="font-size:11px;color:var(--indigo);">CLIPBOARD TAX 02</span>
+            <h3 style="margin:8px 0;">Outputs drift</h3>
+            <p style="margin:0;color:var(--body);font-size:14px;">One model drafts the SQL, another drafts the API, and nothing reconciles them against one record.</p>
+          </article>
+          <article class="glass-card">
+            <span class="mono" style="font-size:11px;color:var(--indigo);">CLIPBOARD TAX 03</span>
+            <h3 style="margin:8px 0;">Nothing is recorded</h3>
+            <p style="margin:0;color:var(--body);font-size:14px;">Without git-stamped authorship, nobody knows which model changed what or how to roll back.</p>
+          </article>
+        </div>
+
+        <div class="grid-2" style="margin-top:20px;">
+          <article class="glass-card">
+            <span class="mono" style="font-size:11px;color:var(--cyan);">14MS CHECKSUM 9fa2c4</span>
+            <h3 style="margin:8px 0;">Simultaneous model execution &amp; sync</h3>
+            <p style="margin:0;color:var(--body);font-size:14px;">Dispatch one prompt across three models concurrently while a local MCP server keeps every working-tree checksum and Postgres schema current within 14ms.</p>
+          </article>
+          <article class="glass-card">
+            <span class="mono" style="font-size:11px;color:var(--violet);">SNAPSHOT #1041</span>
+            <h3 style="margin:8px 0;">Side-by-side diffs &amp; 1-click rollbacks</h3>
+            <p style="margin:0;color:var(--body);font-size:14px;">Every run writes a pre-execution snapshot. Accept individual lines or restore an earlier checkpoint in one click.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Interactive MCP Configurator -->
+    <section class="sp-sec" id="builder" style="padding-top:16px;">
+      <div class="wrap">
+        <div class="builder-box">
+          <div>
+            <span class="mono" style="font-size:12px;color:var(--cyan);">LIVE CONFIG BUILDER</span>
+            <h2 style="margin:10px 0 8px;font-size:32px;letter-spacing:-0.03em;">Set it up once.</h2>
+            <p style="margin:0;color:#94a3b8;font-size:15px;">Select the AI clients and local connectors in your stack to preview your MCP host configuration.</p>
+            <div class="toggle-grid">
+              <label class="toggle-chip"><input type="checkbox" value="claude-3.7" data-cfg-opt checked> Claude 3.7 Sonnet</label>
+              <label class="toggle-chip"><input type="checkbox" value="chatgpt-o3" data-cfg-opt checked> GPT o3-mini</label>
+              <label class="toggle-chip"><input type="checkbox" value="gemini-2.0" data-cfg-opt checked> Gemini 2.0 Flash</label>
+              <label class="toggle-chip"><input type="checkbox" value="cursor" data-cfg-opt> Cursor IDE</label>
+              <label class="toggle-chip"><input type="checkbox" value="postgres:5432" data-cfg-opt checked> PostgreSQL (3ms)</label>
+              <label class="toggle-chip"><input type="checkbox" value="redis:6379" data-cfg-opt checked> Redis (1.2ms)</label>
+              <label class="toggle-chip"><input type="checkbox" value="github" data-cfg-opt> GitHub</label>
+              <label class="toggle-chip"><input type="checkbox" value="linear" data-cfg-opt> Linear</label>
+            </div>
+          </div>
+          <pre class="builder-pre" id="cfg-output"></pre>
+        </div>
+      </div>
+    </section>
+
+    <!-- Founder, Quotes & Plans -->
+    <section class="sp-sec" id="plans" style="padding-top:16px;">
+      <div class="wrap">
+        <div class="glass-card" style="margin-bottom:24px;">
+          <span class="mono" style="font-size:11px;color:var(--indigo);">FOUNDER'S NOTE · VISHAL</span>
+          <h2 style="margin:10px 0;font-size:28px;letter-spacing:-0.025em;">“IndChat turns multiple disconnected language models into one deterministic development engine.”</h2>
+          <p style="margin:0;color:var(--body);max-width:740px;">We built IndChat because we were tired of being the human clipboard between Claude, ChatGPT and Gemini. The models were never the problem. The gaps between them were.</p>
+        </div>
+
+        <div class="grid-3">
+          <article class="glass-card">
+            <span class="mono" style="font-size:11px;color:var(--mute);">DEVELOPER</span>
+            <h3 style="margin:6px 0 12px;">Single Engineer</h3>
+            <p style="margin:0;color:var(--body);font-size:14px;">Direct MCP host, concurrent Claude/GPT/Gemini streams, append-only timeline, 1-click rollbacks, zero telemetry.</p>
+          </article>
+          <article class="glass-card" style="border-color:var(--indigo);box-shadow:0 18px 40px rgba(79,70,229,0.14);">
+            <span class="mono" style="font-size:11px;color:var(--indigo);">TEAM · FEATURED</span>
+            <h3 style="margin:6px 0 12px;">Shared Workspace</h3>
+            <p style="margin:0;color:var(--body);font-size:14px;">Unlimited local &amp; remote MCP servers, shared repo context, side-by-side diffs, Slack, GitHub &amp; Linear connectors.</p>
+          </article>
+          <article class="glass-card">
+            <span class="mono" style="font-size:11px;color:var(--mute);">ENTERPRISE</span>
+            <h3 style="margin:6px 0 12px;">Private VPC</h3>
+            <p style="margin:0;color:var(--body);font-size:14px;">Self-hosted or VPC deployment, AES-GCM-256 transient workers, loopback DB RPC, systems engineer onboarding.</p>
+          </article>
+        </div>
+
+        <div id="access" class="glass-card" style="margin-top:24px;text-align:center;">
+          <h2 style="margin:0;font-size:30px;letter-spacing:-0.03em;">Get in before the doors open.</h2>
+          <p style="margin:8px auto 0;color:var(--body);max-width:520px;">Request early access and a systems engineer will reply with your invite.</p>
+          <form class="sp-form" data-waitlist-form novalidate>
+            <input class="hp-field" tabindex="-1" autocomplete="off" aria-hidden="true">
+            <input type="email" placeholder="you@company.com" aria-label="Work email" required>
+            <button class="btn-indigo" type="submit">Reserve seat</button>
+          </form>
+          <p class="sp-note" data-waitlist-note>One email when your invite is ready.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="wrap sp-footer">
+    <span>© 2026 IndChat Inc. · One timeline for every AI model.</span>
+    <span style="display:flex;gap:18px;">
+      <a href="privacy.html">Privacy</a>
+      <a href="terms.html">Terms</a>
+      <a href="contact.html">Contact</a>
+    </span>
+  </footer>
+
+  <script type="module" src="designs/d4.js"></script>
+  <script src="shared/indchat-core.js" defer></script>
+</body>
+</html>

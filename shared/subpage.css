@@ -1,0 +1,78 @@
+:root {
+  --ink: #171717;
+  --body: #4d4d4d;
+  --mute: #888888;
+  --hairline: #ebebeb;
+  --canvas: #ffffff;
+  --canvas-soft: #fafafa;
+  --link: #0070f3;
+}
+*, *::before, *::after { box-sizing: border-box; }
+body {
+  margin: 0;
+  background: var(--canvas-soft);
+  color: var(--ink);
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+}
+a { color: inherit; }
+.wrap { max-width: 840px; margin: 0 auto; padding: 0 24px; }
+header {
+  height: 64px;
+  background: var(--canvas);
+  border-bottom: 1px solid var(--hairline);
+  display: flex;
+  align-items: center;
+}
+header .wrap { width: 100%; display: flex; justify-content: space-between; align-items: center; }
+.brand { display: inline-flex; align-items: center; gap: 10px; font-weight: 600; text-decoration: none; }
+.brand img { width: 22px; height: 22px; object-fit: contain; }
+main { padding: 56px 0 80px; }
+h1 { font-size: 36px; letter-spacing: -0.04em; margin: 0 0 8px; font-weight: 600; }
+.meta { font-family: 'JetBrains Mono', monospace; font-size: 12px; color: var(--mute); margin: 0 0 36px; }
+.card {
+  background: var(--canvas);
+  border-radius: 10px;
+  padding: 28px;
+  box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.08), 0 2px 4px rgba(0, 0, 0, 0.03);
+  margin-bottom: 16px;
+}
+.card h2 { margin: 0 0 10px; font-size: 18px; letter-spacing: -0.02em; font-weight: 600; }
+.card p, .card li { margin: 0 0 8px; font-size: 15px; color: var(--body); }
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 40px;
+  padding: 0 18px;
+  border-radius: 100px;
+  background: var(--ink);
+  color: #fff;
+  text-decoration: none;
+  font-size: 14px;
+  font-weight: 500;
+  border: 0;
+  cursor: pointer;
+}
+.fld { display: grid; gap: 6px; margin-bottom: 14px; }
+.fld label { font-size: 13px; font-weight: 500; }
+.fld input, .fld textarea {
+  width: 100%;
+  padding: 10px 12px;
+  border-radius: 6px;
+  border: 1px solid var(--hairline);
+  font-family: inherit;
+  font-size: 14px;
+}
+.fld textarea { min-height: 110px; resize: vertical; }
+footer {
+  border-top: 1px solid var(--hairline);
+  padding: 28px 0;
+  font-size: 13px;
+  color: var(--mute);
+  background: var(--canvas);
+}
+footer .wrap { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 12px; }
+footer a { text-decoration: none; }
+footer a:hover { color: var(--ink); }

@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+<html lang="en" data-design="2">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>IndChat — Hardware-Grade MCP Orchestration Kernel</title>
+  <meta name="description" content="IndChat runs Claude 3.7 Sonnet, GPT o3-mini and Gemini 2.0 Flash on one deterministic MCP timeline.">
+  <link rel="icon" href="assets/favicon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="designs/d2.css">
+</head>
+<body>
+  <header class="top-bar">
+    <div class="wrap top-bar-inner">
+      <a class="logo-link" href="#top">
+        <img src="assets/logo-light.png" alt="IndChat">
+        <span>IndChat</span>
+      </a>
+      <nav class="nav-menu">
+        <a href="#problem">Clipboard tax</a>
+        <a href="#system">Kernel</a>
+        <a href="#connectors">Connectors</a>
+        <a href="#plans">Plans</a>
+      </nav>
+      <div class="nav-right">
+        <button class="cmdk-btn" type="button" data-open-cmdk>
+          <span>Command</span>
+          <span class="cmdk-kbd">⌘K</span>
+        </button>
+        <a class="btn-emerald" href="#access">Early access</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="hero-split">
+      <div class="wrap hero-grid">
+        <div>
+          <span class="status-chip"><span class="pulse-dot"></span> MCP HOST ONLINE · 14ms SYNC</span>
+          <h1 class="hero-title">One timeline for <em>every AI model</em> you run.</h1>
+          <p class="hero-lead">IndChat connects Claude 3.7 Sonnet, ChatGPT o3-mini and Gemini 2.0 Flash over a single Model Context Protocol bus. Prompts, tool calls, and file patches stay stamped and synchronized.</p>
+
+          <form class="form-dark" data-waitlist-form novalidate>
+            <input class="hp-field" tabindex="-1" autocomplete="off" aria-hidden="true">
+            <input type="email" placeholder="engineer@company.com" aria-label="Work email" required>
+            <button class="btn-emerald" type="submit">Request early access</button>
+          </form>
+          <p class="form-note" data-waitlist-note>A systems engineer replies to every request. Zero telemetry.</p>
+        </div>
+
+        <div class="pcb-stage">
+          <canvas id="pcb-canvas"></canvas>
+          <div class="pcb-bar">
+            <div class="pcb-modes">
+              <button class="pcb-btn is-active" type="button" data-pcb-mode="dispatch">Dispatch</button>
+              <button class="pcb-btn" type="button" data-pcb-mode="sync">14ms Burst</button>
+              <button class="pcb-btn" type="button" data-pcb-mode="seal">AES-256</button>
+              <button class="pcb-btn" type="button" data-pcb-mode="explode">Explode PCB</button>
+            </div>
+            <span class="pcb-readout" id="pcb-readout">STREAM: 3 MODELS CONCURRENT · 14ms</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div class="ticker">
+      <div class="wrap ticker-row">
+        <span>CLAUDE 3.7 <b>45ms</b></span>
+        <span>GPT o3-MINI <b>52ms</b></span>
+        <span>POSTGRES :5432 <b>3.0ms</b></span>
+        <span>REDIS :6379 <b>1.2ms</b></span>
+        <span>CHECKSUM <b>9fa2c4</b></span>
+        <span>SNAPSHOT <b>#1041</b></span>
+      </div>
+    </div>
+
+    <!-- Bento Grid: Problem + Capabilities -->
+    <section class="sec" id="problem">
+      <div class="wrap">
+        <span class="sec-eyebrow">01 / DIAGNOSTIC</span>
+        <h2 class="sec-title">Eliminate the clipboard tax.</h2>
+        <p class="sec-lead">You carry schema from one tab, prompts from a second, and patches from a third. IndChat turns disconnected models into one deterministic engine.</p>
+
+        <div class="bento">
+          <article class="bento-card span-4">
+            <span class="mono" style="font-size:11px;color:var(--amber);">FAULT_01</span>
+            <h3>Context breaks</h3>
+            <p>Files change underneath a model that was never told, so it answers from memory instead of live disk state.</p>
+          </article>
+          <article class="bento-card span-4">
+            <span class="mono" style="font-size:11px;color:var(--cobalt);">FAULT_02</span>
+            <h3>Outputs drift</h3>
+            <p>One model writes the schema, another writes the queries, and nothing reconciles them before commit.</p>
+          </article>
+          <article class="bento-card span-4">
+            <span class="mono" style="font-size:11px;color:#ef4444;">FAULT_03</span>
+            <h3>Nothing is recorded</h3>
+            <p>By Friday nobody can say which model proposed which change or restore the branch before it broke.</p>
+          </article>
+
+          <article class="bento-card span-8" id="system">
+            <span class="mono" style="font-size:11px;color:var(--emerald);">KERNEL_01 // CONCURRENT DISPATCH</span>
+            <h3>Simultaneous model execution &amp; unified event stream</h3>
+            <p>Send one task to Claude, ChatGPT and Gemini at the same time. IndChat balances token queues and rate limits, then writes every prompt, tool execution, and diff to an append-only timeline stamped with model IDs and git hashes.</p>
+            <div class="kv-row">
+              <div><span>STREAMS: </span><strong>3 concurrent</strong></div>
+              <div><span>LOG: </span><strong>Append-only</strong></div>
+              <div><span>SYNC: </span><strong>14ms checksum</strong></div>
+            </div>
+          </article>
+          <article class="bento-card span-4">
+            <span class="mono" style="font-size:11px;color:var(--emerald);">KERNEL_02 // SAFETY</span>
+            <h3>Pre-run snapshots</h3>
+            <p>A snapshot writes before any model touches disk. Review side-by-side diffs or roll back to #1041 in one click.</p>
+            <div class="kv-row">
+              <div><span>RESTORE: </span><strong>1 click</strong></div>
+              <div><span>ENCLAVE: </span><strong>AES-GCM-256</strong></div>
+            </div>
+          </article>
+        </div>
+
+        <div class="timeline-3">
+          <div class="bento-card">
+            <span class="mono" style="color:var(--emerald);font-size:12px;">01 / DISPATCH</span>
+            <h3>Run three models in parallel</h3>
+            <p>IndChat handles rate-limit backoff, token queuing, and structured reply collation across your active session.</p>
+          </div>
+          <div class="bento-card">
+            <span class="mono" style="color:var(--emerald);font-size:12px;">02 / RECORD</span>
+            <h3>Stamp every mutation</h3>
+            <p>Every tool call, SQL introspection, and file patch lands on one timeline tagged with timestamp and git hash.</p>
+          </div>
+          <div class="bento-card">
+            <span class="mono" style="color:var(--emerald);font-size:12px;">03 / REVIEW</span>
+            <h3>Accept lines or revert</h3>
+            <p>Compare proposals side by side, cherry-pick individual hunks, or restore an earlier checkpoint immediately.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 13 Connectors Matrix -->
+    <section class="sec" id="connectors">
+      <div class="wrap">
+        <span class="sec-eyebrow">02 / THIRTEEN CONNECTORS</span>
+        <h2 class="sec-title">Model Context Protocol out of the box.</h2>
+        <p class="sec-lead">Run <code class="mono" style="color:var(--emerald);">indchat mcp start --port 8080</code>. Loopback RPC keeps connection strings on your machine.</p>
+
+        <div class="matrix-grid">
+          <div class="conn-tile"><div class="conn-tile-top"><span>MODEL</span><span>MCP</span></div><div class="conn-tile-name">Anthropic Claude 3.7 Sonnet</div><div class="conn-tile-lat">45ms</div></div>
+          <div class="conn-tile"><div class="conn-tile-top"><span>MODEL</span><span>MCP</span></div><div class="conn-tile-name">OpenAI ChatGPT o3-mini</div><div class="conn-tile-lat">52ms</div></div>
+          <div class="conn-tile"><div class="conn-tile-top"><span>MODEL</span><span>MCP</span></div><div class="conn-tile-name">Gemini 2.0 Flash</div><div class="conn-tile-lat">14ms sync</div></div>
+          <div class="conn-tile"><div class="conn-tile-top"><span>DATA</span><span>SOCKET :5432</span></div><div class="conn-tile-name">PostgreSQL</div><div class="conn-tile-lat">3ms</div></div>
+          <div class="conn-tile"><div class="conn-tile-top"><span>DATA</span><span>SOCKET :6379</span></div><div class="conn-tile-name">Redis</div><div class="conn-tile-lat">1.2ms</div></div>
+          <div class="conn-tile"><div class="conn-tile-top"><span>DATA</span><span>MCP</span></div><div class="conn-tile-name">Prisma ORM</div><div class="conn-tile-lat">5ms</div></div>
+          <div class="conn-tile"><div class="conn-tile-top"><span>TOOL</span><span>REST</span></div><div class="conn-tile-name">GitHub</div><div class="conn-tile-lat">41ms</div></div>
+          <div class="conn-tile"><div class="conn-tile-top"><span>TOOL</span><span>REST</span></div><div class="conn-tile-name">Figma</div><div class="conn-tile-lat">34ms</div></div>
+          <div class="conn-tile"><div class="conn-tile-top"><span>TOOL</span><span>SOCKET</span></div><div class="conn-tile-name">Slack</div><div class="conn-tile-lat">22ms</div></div>
+          <div class="conn-tile"><div class="conn-tile-top"><span>TOOL</span><span>REST</span></div><div class="conn-tile-name">Linear</div><div class="conn-tile-lat">28ms</div></div>
+          <div class="conn-tile"><div class="conn-tile-top"><span>TOOL</span><span>REST</span></div><div class="conn-tile-name">Notion</div><div class="conn-tile-lat">36ms</div></div>
+          <div class="conn-tile"><div class="conn-tile-top"><span>TOOL</span><span>REST</span></div><div class="conn-tile-name">Google Drive &amp; Calendar</div><div class="conn-tile-lat">54–68ms</div></div>
+          <div class="conn-tile"><div class="conn-tile-top"><span>TOOL</span><span>REST</span></div><div class="conn-tile-name">Perplexity Search</div><div class="conn-tile-lat">78ms</div></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Founder & Social Proof -->
+    <section class="sec">
+      <div class="wrap">
+        <div class="bento" style="margin-top:0;">
+          <div class="bento-card span-12">
+            <span class="sec-eyebrow">FOUNDER'S NOTE · VISHAL</span>
+            <h3 style="font-size:26px;margin-top:12px;">“IndChat turns multiple disconnected language models into one deterministic development engine.”</h3>
+            <p style="max-width:740px;">We built IndChat because we were tired of being the human clipboard between Claude, ChatGPT and Gemini. The models were never the problem. The gaps between them were.</p>
+          </div>
+          <div class="bento-card span-4">
+            <p style="color:var(--ink);">“Three models now read the same repository state, and the timeline settles every argument about who suggested what.”</p>
+            <div class="kv-row"><strong>John D.</strong><span>Lead Systems Engineer</span></div>
+          </div>
+          <div class="bento-card span-4">
+            <p style="color:var(--ink);">“We stopped pasting schema between tabs. The MCP host keeps every model current against one shared picture.”</p>
+            <div class="kv-row"><strong>Daniela T.</strong><span>Staff Architect</span></div>
+          </div>
+          <div class="bento-card span-4">
+            <p style="color:var(--ink);">“Rollback is the feature I did not know I needed. A model proposes a migration, I read the diff, and one click restores the branch.”</p>
+            <div class="kv-row"><strong>Sarah W.</strong><span>Fullstack Specialist</span></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Plans + Early Access -->
+    <section class="sec" id="plans">
+      <div class="wrap">
+        <span class="sec-eyebrow">03 / PLANS</span>
+        <h2 class="sec-title">Same orchestrator. Choose your host boundary.</h2>
+        <div class="plan-grid">
+          <div class="plan">
+            <div>
+              <span class="mono" style="font-size:12px;color:var(--mute);">DEVELOPER</span>
+              <h3 style="margin:6px 0 0;font-size:24px;">Single Engineer</h3>
+              <ul>
+                <li>Direct MCP host setup</li>
+                <li>Concurrent Claude, GPT &amp; Gemini</li>
+                <li>Append-only timeline + git hashes</li>
+                <li>1-click snapshots &amp; rollbacks</li>
+              </ul>
+            </div>
+            <a class="cmdk-btn" style="justify-content:center;height:40px;" href="#access">Request early access</a>
+          </div>
+          <div class="plan featured">
+            <div>
+              <span class="mono" style="font-size:12px;color:var(--emerald);">TEAM · RECOMMENDED</span>
+              <h3 style="margin:6px 0 0;font-size:24px;">Shared Squad</h3>
+              <ul>
+                <li>Everything in Developer</li>
+                <li>Unlimited local &amp; remote MCP servers</li>
+                <li>Shared repository context</li>
+                <li>Side-by-side diffs across models</li>
+                <li>Slack, GitHub &amp; Linear connectors</li>
+              </ul>
+            </div>
+            <a class="btn-emerald" style="height:40px;" href="#access">Request early access</a>
+          </div>
+          <div class="plan">
+            <div>
+              <span class="mono" style="font-size:12px;color:var(--mute);">ENTERPRISE</span>
+              <h3 style="margin:6px 0 0;font-size:24px;">Private VPC</h3>
+              <ul>
+                <li>Everything in Team</li>
+                <li>Self-hosted / dedicated VPC</li>
+                <li>AES-GCM-256 transient workers</li>
+                <li>Local loopback database RPC</li>
+                <li>Systems engineer onboarding</li>
+              </ul>
+            </div>
+            <a class="cmdk-btn" style="justify-content:center;height:40px;" href="#access">Request walkthrough</a>
+          </div>
+        </div>
+
+        <div id="access" class="bento-card" style="margin-top:40px;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:24px;">
+          <div style="max-width:480px;">
+            <span class="sec-eyebrow">EARLY ACCESS</span>
+            <h3 style="font-size:26px;margin-top:8px;">Get in before the doors open.</h3>
+            <p>Leave your email and a systems engineer will reply as onboarding spots open.</p>
+          </div>
+          <div style="flex:1;min-width:280px;max-width:460px;">
+            <form class="form-dark" style="margin-top:0;" data-waitlist-form novalidate>
+              <input class="hp-field" tabindex="-1" autocomplete="off" aria-hidden="true">
+              <input type="email" placeholder="you@company.com" aria-label="Email address" required>
+              <button class="btn-emerald" type="submit">Reserve seat</button>
+            </form>
+            <p class="form-note" data-waitlist-note>One email when your invite is ready. Nothing else.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="wrap footer-flex">
+      <span>© 2026 IndChat Inc. · One timeline for every model you run.</span>
+      <span style="display:flex;gap:18px;">
+        <a href="privacy.html">Privacy</a>
+        <a href="terms.html">Terms</a>
+        <a href="contact.html">Contact</a>
+      </span>
+    </div>
+  </footer>
+
+  <!-- ⌘K Palette -->
+  <div class="cmdk-backdrop" id="cmdk-modal" role="dialog" aria-modal="true">
+    <div class="cmdk-box">
+      <input class="cmdk-input" type="text" readonly value="> indchat command palette (click an action)">
+      <div class="cmdk-list">
+        <button class="cmdk-item" type="button" data-cmd="start"><span>Run: indchat mcp start --port 8080</span><span class="mono">CLI</span></button>
+        <button class="cmdk-item" type="button" data-cmd="diff"><span>Inspect snapshot #1041 diff</span><span class="mono">GIT</span></button>
+        <button class="cmdk-item" type="button" data-cmd="copy"><span>Copy mcpServers JSON config</span><span class="mono">JSON</span></button>
+        <button class="cmdk-item" type="button" data-cmd="#connectors"><span>Jump to 13 Connectors</span><span class="mono">NAV</span></button>
+        <button class="cmdk-item" type="button" data-cmd="#access"><span>Reserve early access seat</span><span class="mono">CTA</span></button>
+      </div>
+      <div class="cmdk-out" id="cmdk-out">Ready. Press Esc to close.</div>
+    </div>
+  </div>
+
+  <script type="module" src="designs/d2.js"></script>
+  <script src="shared/indchat-core.js" defer></script>
+</body>
+</html>
